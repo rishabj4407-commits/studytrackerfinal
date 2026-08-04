@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-glass-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+  h1, h2, h3, .font-display {
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+  }
+  ::selection {
+    background: rgba(245, 166, 35, 0.3);
+  }
+}
+
+@layer components {
+  /* The core "glass panel" surface used across cards, the sidebar, and modals. */
+  .glass {
+    @apply bg-glass-fill backdrop-blur-md border border-glass-border shadow-glass;
+  }
+  .glass-hover {
+    @apply transition-colors duration-200 hover:bg-glass-fillHover;
+  }
+  .lamp-halo {
+    /* Soft radial bloom behind the signature progress ring — the "desk lamp" glow. */
+    background: radial-gradient(circle, rgba(245, 166, 35, 0.25) 0%, rgba(245, 166, 35, 0) 70%);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
