@@ -163,7 +163,11 @@ export async function parseExcelFile(file: File): Promise<ExcelImportResult> {
       return;
     }
 
-    const dupeKey = `${mapped.subject.toLowerCase()}::${mapped.lectureOrTask.toLowerCase()}`;
+    const dupeKey =
+  `${mapped.subject.trim().toLowerCase()}::` +
+  `${(mapped.chapter ?? "").trim().toLowerCase()}::` +
+  `${mapped.lectureOrTask.trim().toLowerCase()}::` +
+  `${(mapped.date ?? todayIso()).trim()}`;
     if (seenLectureCodes.has(dupeKey)) {
       issues.push({
         row: rowNumber,
