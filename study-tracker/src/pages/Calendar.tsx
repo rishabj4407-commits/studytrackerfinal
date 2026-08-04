@@ -93,7 +93,7 @@ export default function CalendarPage() {
               {grid.map((day) => {
                 const dayTasks = tasksByDate.get(day.date) ?? [];
                 const dayTests = testsByDate.get(day.date) ?? [];
-                const hasBacklog = dayTasks.some(isTaskBacklog);
+                const hasBacklog = dayTasks.some(task => isTaskBacklog(task));
                 const completedCount = dayTasks.filter((t) => t.status === "completed").length;
                 const isSelected = day.date === selectedDate;
 
