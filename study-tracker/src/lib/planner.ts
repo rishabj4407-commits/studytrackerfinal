@@ -13,7 +13,7 @@ export interface RedistributionPreview {
 
 export async function previewRedistribution(windowDays: number): Promise<RedistributionPreview> {
   const allTasks = await db.tasks.toArray();
-  const backlogCount = allTasks.filter(isTaskBacklog).length;
+  const backlogCount = allTasks.filter(task => isTaskBacklog(task)).length;
 
   const today = parseISO(todayIso());
   const loadBefore = Array.from({ length: windowDays }).map((_, i) => {
